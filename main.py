@@ -1,52 +1,83 @@
-molecule = {
-    "formula": "H2O",
-    "name": "Water",
-    "central_atom": "O",
-    "valence_electrons": 8,
-    "bonding_pairs": 2,
-    "lone_pairs": 2
+electron_geometries = {
+    2: "Linear",
+    3: "Trigonal planar",
+    4: "Tetrahedral"
 }
 
-electron_domains = molecule["bonding_pairs"] + molecule["lone_pairs"]
+molecular_geometries = {
+    (2, 0): "Linear",
+    (3, 0): "Trigonal planar",
+    (3, 1): "Trigonal pyramidal",
+    (4, 0): "Tetrahedral",
+    (4, 2): "Bent"
+}
 
-if electron_domains == 2:
-    electron_geometry = "Linear"
-elif electron_domains == 3:
-    electron_geometry = "Trigonal planar"
-elif electron_domains == 4:
-    electron_geometry = "Tetrahedral"
-elif electron_domains == 5:
-    electron_geometry = "Trigonal bipyramidal"
-elif electron_domains == 6:
-    electron_geometry = "Octahedral"
+molecules = {
+    "H2O": {
+        "name": "Water",
+        "central_atom": "O",
+        "valence_electrons": 8,
+        "bonding_domains": 2,
+        "lone_pairs": 2,
+        "bond_angle": "104.5°",
+        "polarity": "Polar"
+    },
+    "CO2": {
+        "name": "Carbon Dioxide",
+        "central_atom": "C",
+        "valence_electrons": 16,
+        "bonding_domains": 2,
+        "lone_pairs": 0,
+        "bond_angle": "180°",
+        "polarity": "Non-polar"
+    },
+    "CH4": {
+        "name": "Methane",
+        "central_atom": "C",
+        "valence_electrons": 8,
+        "bonding_domains": 4,
+        "lone_pairs": 0,
+        "bond_angle": "109.5°",
+        "polarity": "Non-polar"
+    },
+    "NH3": {
+        "name": "Ammonia",
+        "central_atom": "N",
+        "valence_electrons": 8,
+        "bonding_domains": 3,
+        "lone_pairs": 1,
+        "bond_angle": "107°",
+        "polarity": "Polar"
+    }
+}
+
+print("Available molecules: H2O, CO2, CH4, NH3")
+
+formula = input("Enter a formula: ").upper()
+molecule = molecules.get(formula)
+
+if molecule is None:
+    print("That molecule is not available yet.")
 else:
-    electron_geometry = "Unknown"
+    electron_domains = (
+        molecule["bonding_domains"] + molecule["lone_pairs"]
+    )
 
-if molecule["bonding_pairs"] == 2 and molecule["lone_pairs"] == 2:
-    molecular_geometry = "Bent"
-else:
-    molecular_geometry = "Unknown"
+    electron_geometry = electron_geometries[electron_domains]
 
-if molecular_geometry == "Bent":
-    bond_angle = "104.5°"
-else:
-    bond_angle = "Unknown"
+    shape_key = (electron_domains, molecule["lone_pairs"])
+    molecular_geometry = molecular_geometries[shape_key]
 
-if molecular_geometry == "Bent":
-    polarity = "Polar"
-else:
-    polarity = "Unknown"
-
-print("VSEPR Lab")
-print("---------")
-print("Molecule:", molecule["name"])
-print("Formula:", molecule["formula"])
-print("Central atom:", molecule["central_atom"])
-print("Valence electrons:", molecule["valence_electrons"])
-print("Bonding pairs:", molecule["bonding_pairs"])
-print("Lone pairs:", molecule["lone_pairs"])
-print("Electron domains:", electron_domains)
-print("Electron-domain geometry:", electron_geometry)
-print("Molecular geometry:", molecular_geometry)
-print("Bond angle:", bond_angle)
-print("Polarity:", polarity)
+    print("\nVSEPR Lab")
+    print("---------")
+    print("Molecule:", molecule["name"])
+    print("Formula:", formula)
+    print("Central atom:", molecule["central_atom"])
+    print("Valence electrons:", molecule["valence_electrons"])
+    print("Bonding domains:", molecule["bonding_domains"])
+    print("Lone pairs:", molecule["lone_pairs"])
+    print("Electron domains:", electron_domains)
+    print("Electron-domain geometry:", electron_geometry)
+    print("Molecular geometry:", molecular_geometry)
+    print("Bond angle:", molecule["bond_angle"])
+    print("Polarity:", molecule["polarity"])
