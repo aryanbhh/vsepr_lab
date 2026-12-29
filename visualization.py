@@ -26,27 +26,140 @@ def create_atom(element, position, size, color):
     )
 
 
-oxygen = (0, 0, 0)
-hydrogen_1 = (1, 0, 0)
-hydrogen_2 = (-0.33, 0.94, 0)
+def show_molecule(atoms, bonds, title):
+    fig = go.Figure()
 
-fig = go.Figure()
+    for atom in atoms:
+        fig.add_trace(
+            create_atom(
+                atom["element"],
+                atom["position"],
+                atom["size"],
+                atom["color"]
+            )
+        )
 
-fig.add_trace(create_atom("O", oxygen, 25, "red"))
-fig.add_trace(create_atom("H", hydrogen_1, 15, "lightgray"))
-fig.add_trace(create_atom("H", hydrogen_2, 15, "lightgray"))
+    for bond in bonds:
+        fig.add_trace(
+            create_bond(bond[0], bond[1])
+        )
 
-fig.add_trace(create_bond(oxygen, hydrogen_1))
-fig.add_trace(create_bond(oxygen, hydrogen_2))
-
-fig.update_layout(
-    title="H₂O — VSEPR Model",
-    scene=dict(
-        xaxis=dict(visible=False),
-        yaxis=dict(visible=False),
-        zaxis=dict(visible=False),
-        aspectmode="data"
+    fig.update_layout(
+        title=title,
+        scene=dict(
+            xaxis=dict(visible=False),
+            yaxis=dict(visible=False),
+            zaxis=dict(visible=False),
+            aspectmode="data"
+        )
     )
-)
 
-fig.show()
+    fig.show()
+
+
+geometry_coordinates = {
+    "Linear": [
+        (0, 0, 0),
+        (1.5, 0, 0)
+    ],
+    "Bent": [
+        (0, 0, 0),
+        (1, 0.6, 0),
+        (-1, 0.6, 0)
+    ],
+    "Trigonal planar": [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-0.5, 0.87, 0),
+        (-0.5, -0.87, 0)
+    ],
+    "Tetrahedral": [
+        (0, 0, 0),
+        (1, 1, 1),
+        (-1, -1, 1),
+        (-1, 1, -1),
+        (1, -1, -1)
+    ],
+    "Trigonal pyramidal": [
+        (0, 0, 0),
+        (1, 0, 0.5),
+        (-0.5, 0.87, 0.5),
+        (-0.5, -0.87, 0.5)
+    ],
+    "Trigonal bipyramidal": [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-0.5, 0.87, 0),
+        (-0.5, -0.87, 0),
+        (0, 0, 1.2),
+        (0, 0, -1.2)
+    ],
+    "Seesaw": [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-0.5, 0.87, 0),
+        (-0.5, -0.87, 0),
+        (0, 0, 1.2)
+    ],
+    "T-shaped": [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-1, 0, 0),
+        (0, 1, 0)
+    ],
+    "Octahedral": [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-1, 0, 0),
+        (0, 1, 0),
+        (0, -1, 0),
+        (0, 0, 1),
+        (0, 0, -1)
+    ],
+    "Square pyramidal": [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-1, 0, 0),
+        (0, 1, 0),
+        (0, -1, 0),
+        (0, 0, 1.2)
+    ],
+    "Square planar": [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-1, 0, 0),
+        (0, 1, 0),
+        (0, -1, 0)
+    ]
+}
+
+
+def build_molecule(central_atom, outer_atom, geometry):
+    coordinates = geometry_coordinates[geometry]
+
+    atoms = [
+        {
+            "element": central_atom,
+            "position": coordinates[0],
+            "size": 25,
+            "color": "red"
+        }
+    ]
+
+    bonds = []
+
+    for position in coordinates[1:]:
+        atoms.append(
+            {
+                "element": outer_atom,
+                "position": position,
+                "size": 15,
+                "color": "lightgray"
+            }
+        )
+
+        bonds.append(
+            (coordinates[0], position)
+        )
+
+    return atoms, bonds
