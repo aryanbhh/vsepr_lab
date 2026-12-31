@@ -19,10 +19,18 @@ def create_atom(element, position, size, color):
         mode="markers+text",
         marker=dict(
             size=size,
-            color=color
+            color=color,
+            line=dict(
+                width=2,
+                color="black"
+            )
         ),
         text=[element],
-        textposition="middle center"
+        textposition="middle center",
+        textfont=dict(
+            color="black",
+            size=12
+        )
     )
 
 
@@ -45,14 +53,26 @@ def show_molecule(atoms, bonds, title):
         )
 
     fig.update_layout(
-        title=title,
-        scene=dict(
-            xaxis=dict(visible=False),
-            yaxis=dict(visible=False),
-            zaxis=dict(visible=False),
-            aspectmode="data"
-        )
+    title=title,
+    paper_bgcolor="#111111",
+    plot_bgcolor="#111111",
+    font=dict(color="white"),
+    scene=dict(
+        xaxis=dict(
+            visible=False,
+            backgroundcolor="#111111"
+        ),
+        yaxis=dict(
+            visible=False,
+            backgroundcolor="#111111"
+        ),
+        zaxis=dict(
+            visible=False,
+            backgroundcolor="#111111"
+        ),
+        aspectmode="data"
     )
+)
 
     fig.show()
 
@@ -64,14 +84,14 @@ geometry_coordinates = {
     ],
     "Bent": [
         (0, 0, 0),
-        (1, 0.6, 0),
-        (-1, 0.6, 0)
+        (1, 0, 0),
+        (-0.25, 0.968, 0)
     ],
     "Trigonal planar": [
         (0, 0, 0),
         (1, 0, 0),
-        (-0.5, 0.87, 0),
-        (-0.5, -0.87, 0)
+        (-0.5, 0.866, 0),
+        (-0.5, -0.866, 0)
     ],
     "Tetrahedral": [
         (0, 0, 0),
@@ -83,22 +103,22 @@ geometry_coordinates = {
     "Trigonal pyramidal": [
         (0, 0, 0),
         (1, 0, 0.5),
-        (-0.5, 0.87, 0.5),
-        (-0.5, -0.87, 0.5)
+        (-0.5, 0.866, 0.5),
+        (-0.5, -0.866, 0.5)
     ],
     "Trigonal bipyramidal": [
         (0, 0, 0),
         (1, 0, 0),
-        (-0.5, 0.87, 0),
-        (-0.5, -0.87, 0),
+        (-0.5, 0.866, 0),
+        (-0.5, -0.866, 0),
         (0, 0, 1.2),
         (0, 0, -1.2)
     ],
     "Seesaw": [
         (0, 0, 0),
         (1, 0, 0),
-        (-0.5, 0.87, 0),
-        (-0.5, -0.87, 0),
+        (-0.5, 0.866, 0),
+        (-0.5, -0.866, 0),
         (0, 0, 1.2)
     ],
     "T-shaped": [
@@ -133,6 +153,18 @@ geometry_coordinates = {
     ]
 }
 
+element_colors = {
+    "H": "white",
+    "C": "gray",
+    "N": "blue",
+    "O": "red",
+    "F": "green",
+    "P": "orange",
+    "S": "yellow",
+    "Cl": "green",
+    "Br": "brown",
+    "Xe": "purple"
+}
 
 def build_molecule(central_atom, outer_atom, geometry):
     coordinates = geometry_coordinates[geometry]
@@ -142,7 +174,7 @@ def build_molecule(central_atom, outer_atom, geometry):
             "element": central_atom,
             "position": coordinates[0],
             "size": 25,
-            "color": "red"
+            "color": element_colors[central_atom]
         }
     ]
 
@@ -154,12 +186,14 @@ def build_molecule(central_atom, outer_atom, geometry):
                 "element": outer_atom,
                 "position": position,
                 "size": 15,
-                "color": "lightgray"
+                "color": element_colors[outer_atom]
             }
         )
 
         bonds.append(
             (coordinates[0], position)
         )
+
+    return atoms, bonds
 
     return atoms, bonds
