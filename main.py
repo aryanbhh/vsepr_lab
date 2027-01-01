@@ -1,4 +1,4 @@
-from visualization import build_molecule, show_molecule
+from interface import create_interface
 
 
 electron_geometries = {
@@ -174,46 +174,4 @@ molecules = {
 }
 
 
-print("Available molecules:", ", ".join(molecules))
-formula = input("Enter a formula: ").strip()
-
-molecule = molecules.get(formula)
-
-if molecule is None:
-    print("That molecule is not available yet.")
-else:
-    electron_domains = (
-        molecule["bonding_domains"] + molecule["lone_pairs"]
-    )
-
-    electron_geometry = electron_geometries[electron_domains]
-
-    shape_key = (electron_domains, molecule["lone_pairs"])
-    molecular_geometry = molecular_geometries[shape_key]
-
-    print("\nVSEPR Lab")
-    print("---------")
-    print("Molecule:", molecule["name"])
-    print("Formula:", formula)
-    print("Central atom:", molecule["central_atom"])
-    print("Total valence electrons:", molecule["valence_electrons"])
-    print("Bonding domains:", molecule["bonding_domains"])
-    print("Lone pairs:", molecule["lone_pairs"])
-    print("Electron domains:", electron_domains)
-    print("Electron-domain geometry:", electron_geometry)
-    print("Molecular geometry:", molecular_geometry)
-    print("Bond angle:", molecule["bond_angle"])
-    print("Polarity:", molecule["polarity"])
-    print("Explanation:", molecule["explanation"])
-
-    atoms, bonds = build_molecule(
-        molecule["central_atom"],
-        molecule["outer_atom"],
-        molecular_geometry
-    )
-
-    show_molecule(
-        atoms,
-        bonds,
-        f"{formula} — {molecular_geometry}"
-    )
+create_interface(molecules, molecular_geometries)
